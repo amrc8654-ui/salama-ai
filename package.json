@@ -1,0 +1,14 @@
+{
+  "name": "salama-ai-online",
+  "version": "2.0.0",
+  "description": "Salama AI Online — AI assistant, universal app builder, homework solver & study hub by Mohammed Salama",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "author": "Mohammed Salama",
+  "license": "MIT"
+}

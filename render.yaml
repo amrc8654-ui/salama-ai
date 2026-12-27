@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: salama-ai-online
+    env: node
+    plan: free
+    buildCommand: ""
+    startCommand: "node server.js"
+    envVars:
+      - key: LLM_API_BASE
+        value: https://api.openai.com
+      - key: LLM_MODEL
+        value: gpt-4o-mini
+      - key: LLM_API_KEY
+        sync: false
+      - key: OWNER_LICENSE_KEY
+        value: SALAMA-PRO-OWNER

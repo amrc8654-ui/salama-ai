@@ -1,0 +1,18 @@
+{
+  "name": "سَلامة AI | Salama AI",
+  "short_name": "Salama AI",
+  "description": "برنامج الذكاء الاصطناعي سَلامة AI — يعمل بدون إنترنت، حل واجبات، تلخيص مواد، ومولد برامج. تطوير Mohammed Salama.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060a13",
+  "theme_color": "#22d3ee",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "./logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
