@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مساعد الدراسة الذكي</title>
+  <meta name="description" content="رتّب وقت مذاكرتك بذكاء وابدأ بالمادة الأصعب مع مؤقت تركيز مدمج وخطة عملية يومية.">
+  <style>
+    :root {
+      --bg: #eef4ff;
+      --surface: #ffffff;
+      --surface-soft: #f4f7fd;
+      --border: #d9e3f5;
+      --text: #0f172a;
+      --muted: #52607a;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-text: #ffffff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #f59e0b;
+      --teal: #0d9488;
+      --danger: #dc2626;
+      --shadow: 0 12px 32px rgba(37, 99, 235, 0.08);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1220;
+        --surface: #111b2e;
+        --surface-soft: #17233b;
+        --border: #243451;
+        --text: #f1f5f9;
+        --muted: #9fb0cc;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --primary-text: #ffffff;
+        --success: #22c55e;
+        --success-soft: rgba(34, 197, 94, 0.16);
+        --warning: #fbbf24;
+        --teal: #14b8a6;
+        --danger: #f87171;
+        --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--primary);
+      color: var(--primary-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .date-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .subject-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .subject-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .subject-chip:active {
+      transform: scale(0.98);
+    }
+
+    .subject-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .chip-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chip-title {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .chip-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .subject-chip.active .chip-sub {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .hours-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hours-input-wrap {
+      position: relative;
+      width: 135px;
+      flex-shrink: 0;
+    }
+
+    .hours-input-wrap input {
+      padding-left: 48px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hours-unit {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .hour-pill {
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .hour-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-text);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 13px;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s, transform 0.12s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: fadeSlide 0.3s ease-out both;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .plan-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-top h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .plan-top p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .bar-track {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-soft);
+      gap: 2px;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 0.45s ease;
+    }
+
+    .bar-hard { background: var(--primary); }
+    .bar-break { background: var(--warning); }
+    .bar-easy { background: var(--teal); }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--surface-soft);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .step {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 13px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: opacity 0.2s ease;
+    }
+
+    .step.done {
+      opacity: 0.72;
+    }
+
+    .step.done .step-title {
+      text-decoration: line-through;
+    }
+
+    .checkbox {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .checkbox.checked {
+      background: var(--success);
+      border-color: var(--success);
+    }
+
+    .step-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .step-detail {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .q-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .q-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .q-btn.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .timer-chip {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .done-banner {
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .done-banner p {
+      margin: 0;
+    }
+
+    .done-banner .title {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .done-banner .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tip-box {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+    }
+
+    .tip-box p {
+      margin: 0;
+    }
+
+    .tip-box .title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .tip-box .body {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .timer-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .timer-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+    }
+
+    .ring-progress {
+      transition: stroke-dashoffset 0.5s linear;
+    }
+
+    .ring-time {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    .timer-meta p {
+      margin: 0;
+    }
+
+    .timer-meta h3 {
+      margin: 2px 0;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .timer-controls .btn-primary {
+      width: auto;
+      font-size: 14px;
+      padding: 10px 18px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .history-item:hover {
+      border-color: var(--primary);
+    }
+
+    .history-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .history-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .history-open {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+    }
+
+    .danger-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .danger-link:hover {
+      color: var(--danger);
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .subject-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .date-pill {
+        display: none;
+      }
+      .timer-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .timer-controls {
+        justify-content: flex-end;
+      }
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="10" rx="2"/>
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M12 7v4"/>
+            <line x1="8" y1="16" x2="8.01" y2="16"/>
+            <line x1="16" y1="16" x2="16.01" y2="16"/>
+          </svg>
+        </div>
+        <div>
+          <h1>مساعد الدراسة الذكي</h1>
+          <p>اكتب اسمك واختار المادة الصعبة عليك وهنرتّبلك جدول مذاكرة عملي فوراً</p>
+        </div>
+      </div>
+      <div id="today-label" class="date-pill"></div>
+    </header>
+
+    <section class="card no-print">
+      <div class="grid-2">
+        <div class="field">
+          <label for="name">اسمك إيه؟</label>
+          <input id="name" type="text" maxlength="40" placeholder="مثال: أحمد">
+        </div>
+        <div class="field">
+          <label for="easy-subject">مادة سهلة تراجعها بعدها</label>
+          <select id="easy-subject">
+            <option value="تلقائي">اختيار تلقائي ذكي</option>
+            <option value="الرياضيات">الرياضيات</option>
+            <option value="العربي">العربي</option>
+            <option value="الإنجليزي">الإنجليزي</option>
+            <option value="الفرنساوي">الفرنساوي</option>
+            <option value="العلوم">العلوم</option>
+            <option value="الدراسات">الدراسات</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="subject">اختار المادة الصعبة عليك النهاردة</label>
+          <span class="hint">تاخد 60% من وقتك</span>
+        </div>
+        <select id="subject" class="sr-only" aria-label="المادة الصعبة">
+          <option value="الرياضيات">الرياضيات</option>
+          <option value="العربي">العربي</option>
+          <option value="الإنجليزي">الإنجليزي</option>
+          <option value="الفرنساوي">الفرنساوي</option>
+          <option value="العلوم">العلوم</option>
+          <option value="الدراسات">الدراسات</option>
+        </select>
+        <div id="subject-grid" class="subject-grid" role="radiogroup" aria-label="المادة الصعبة عليك"></div>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="hours">عندك كام ساعة فاضية النهاردة؟</label>
+          <span id="hours-summary" class="hint">120 دقيقة مذاكرة + 10 راحة</span>
+        </div>
+        <div class="hours-row">
+          <div class="hours-input-wrap">
+            <input id="hours" type="number" min="0.5" max="12" step="0.5" value="2" placeholder="عدد الساعات">
+            <span class="hours-unit">ساعة</span>
+          </div>
+          <div id="hour-presets" class="presets"></div>
+        </div>
+      </div>
+
+      <button id="make-plan-btn" type="button" class="btn-primary">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3v3m6.36-.36-2.12 2.12M21 12h-3M18.36 18.36l-2.12-2.12M12 21v-3M5.64 18.36l2.12-2.12M3 12h3M5.64 5.64l2.12 2.12"/>
+        </svg>
+        <span>اعملي جدول مذاكرة</span>
+      </button>
+    </section>
+
+    <section id="result-section" class="hidden fade-in" style="display:flex;flex-direction:column;gap:18px;" aria-live="polite">
+      <div class="card">
+        <div class="plan-top">
+          <div>
+            <h2 id="plan-greeting"></h2>
+            <p id="plan-subtitle"></p>
+          </div>
+          <div class="actions no-print">
+            <button id="copy-plan-btn" type="button" class="btn-secondary">نسخ الجدول</button>
+            <button id="print-plan-btn" type="button" class="btn-secondary">طباعة</button>
+          </div>
+        </div>
+
+        <div class="field" style="gap:9px;">
+          <div class="field-header">
+            <span style="font-size:12.5px;font-weight:700;">توزيع الوقت</span>
+            <span id="total-time-badge" class="hint"></span>
+          </div>
+          <div class="bar-track" role="img" aria-label="توزيع وقت المذاكرة">
+            <div id="bar-hard" class="bar-seg bar-hard"></div>
+            <div id="bar-break" class="bar-seg bar-break"></div>
+            <div id="bar-easy" class="bar-seg bar-easy"></div>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="dot bar-hard"></span><span id="legend-hard"></span></span>
+            <span class="legend-item"><span class="dot bar-break"></span><span>راحة 10 د</span></span>
+            <span class="legend-item"><span class="dot bar-easy"></span><span id="legend-easy"></span></span>
+          </div>
+        </div>
+
+        <div class="field" style="gap:6px;">
+          <div class="field-header">
+            <span class="hint">تقدّمك في الجدول</span>
+            <span id="progress-label" style="font-size:12.5px;font-weight:800;">0 من 4 خطوات</span>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="steps-list" class="steps"></div>
+
+        <div id="done-banner" class="done-banner hidden fade-in">
+          <div style="width:34px;height:34px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div>
+            <p class="title" id="done-title">عاش يا بطل! خلّصت جدول النهاردة</p>
+            <p class="sub">كده يومك متنجز 100% — نام بدري علشان المعلومة تثبت في دماغك.</p>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <div style="color:var(--primary);flex-shrink:0;margin-top:2px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 18h6"/>
+              <path d="M10 22h4"/>
+              <path d="M12 2a7 7 0 0 0-4 12.7c.7.6 1 1.4 1 2.3h6c0-.9.3-1.7 1-2.3A7 7 0 0 0 12 2Z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="title">نصيحة الذكاء الاصطناعي: ابدأ بالصعب وانت مركز</p>
+            <p id="subject-tip" class="body"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="timer-card" class="card no-print">
+        <div class="timer-card">
+          <div class="timer-left">
+            <div class="ring-wrap">
+              <svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--surface-soft)" stroke-width="7"/>
+                <circle id="timer-ring" class="ring-progress" cx="50" cy="50" r="42" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0"/>
+              </svg>
+              <div id="timer-display" class="ring-time">00:00</div>
+            </div>
+            <div class="timer-meta">
+              <p class="hint">مؤقت التركيز</p>
+              <h3 id="timer-label">اختار خطوة علشان تبدأ</h3>
+              <p id="timer-status" class="hint">جاهز للبدء</p>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button id="timer-toggle-btn" type="button" class="btn-primary">
+              <span id="timer-toggle-text">ابدأ</span>
+            </button>
+            <button id="timer-reset-btn" type="button" class="btn-secondary">إعادة</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history-section" class="card no-print hidden">
+      <div class="field-header">
+        <h2 style="margin:0;font-size:15px;font-weight:800;">جداولك الأخيرة</h2>
+        <button id="clear-history-btn" type="button" class="danger-link">مسح الكل</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden no-print"></div>
+
+  <script>
+    (function () {
+      const SUBJECTS = [
+        { name: 'الرياضيات', short: 'مسائل وقوانين', icon: 'M4 19L19 4M6 7h4M8 5v4M14 17h4' },
+        { name: 'العربي', short: 'نحو ونصوص', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z' },
+        { name: 'الإنجليزي', short: 'كلمات وجرامر', icon: 'M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6' },
+        { name: 'الفرنساوي', short: 'مفردات وقواعد', icon: 'M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10ZM2 12h20' },
+        { name: 'العلوم', short: 'تجارب ومفاهيم', icon: 'M9 3h6M10 3v6.5L4.5 19A2 2 0 0 0 6.3 22h11.4a2 2 0 0 0 1.8-3L14 9.5V3' },
+        { name: 'الدراسات', short: 'تاريخ وجغرافيا', icon: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3V6ZM9 3v15M15 6v15' }
+      ];
+
+      const SUBJECT_TIPS = {
+        'الرياضيات': 'ابدأ بفهم القانون وحل مسألة سهلة الأول وبعدها اتدرّج للمسائل الصعبة بالورقة والقلم.',
+        'العربي': 'اربط قواعد النحو بأمثلة من حياتك، وذاكر النصوص بصوت عالي علشان تثبت أسرع.',
+        'الإنجليزي': 'احفظ كل كلمة جديدة داخل جملة مفيدة، وحل قطعة قراءة سريعة مع نهاية الجلسة.',
+        'الفرنساوي': 'ركّز على تصريف الأفعال المهمة والنطق، وكرّر الكلمات بصوت مسموع 3 مرات.',
+        'العلوم': 'حوّل الدرس لخريطة ذهنية بسيطة أو رسمة سريعة، واربط كل تعريف بمثال عملي.',
+        'الدراسات': 'ذاكر التواريخ والأحداث كقصة متسلسلة، وحدّد الأماكن على الخريطة بإيدك.'
+      };
+
+      const HOUR_PRESETS = [1, 1.5, 2, 3, 4, 5];
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 42;
+      const STORAGE_KEY = 'smart_study_plans_v1';
+
+      let currentPlan = null;
+      let checkedSteps = [false, false, false, false];
+      let solvedQuestions = [false, false, false, false, false];
+      let timerState = { stepIndex: 0, label: '', totalSeconds: 0, remainingSeconds: 0, intervalId: null, running: false };
+      let toastTimer = null;
+
+      const els = {
+        todayLabel: document.getElementById('today-label'),
+        nameInput: document.getElementById('name'),
+        subjectSelect: document.getElementById('subject'),
+        easySelect: document.getElementById('easy-subject'),
+        subjectGrid: document.getElementById('subject-grid'),
+        hoursInput: document.getElementById('hours'),
+        hoursSummary: document.getElementById('hours-summary'),
+        hourPresets: document.getElementById('hour-presets'),
+        makePlanBtn: document.getElementById('make-plan-btn'),
+        resultSection: document.getElementById('result-section'),
+        planGreeting: document.getElementById('plan-greeting'),
+        planSubtitle: document.getElementById('plan-subtitle'),
+        copyPlanBtn: document.getElementById('copy-plan-btn'),
+        printPlanBtn: document.getElementById('print-plan-btn'),
+        totalTimeBadge: document.getElementById('total-time-badge'),
+        barHard: document.getElementById('bar-hard'),
+        barBreak: document.getElementById('bar-break'),
+        barEasy: document.getElementById('bar-easy'),
+        legendHard: document.getElementById('legend-hard'),
+        legendEasy: document.getElementById('legend-easy'),
+        progressLabel: document.getElementById('progress-label'),
+        progressBar: document.getElementById('progress-bar'),
+        stepsList: document.getElementById('steps-list'),
+        doneBanner: document.getElementById('done-banner'),
+        doneTitle: document.getElementById('done-title'),
+        subjectTip: document.getElementById('subject-tip'),
+        timerRing: document.getElementById('timer-ring'),
+        timerDisplay: document.getElementById('timer-display'),
+        timerLabel: document.getElementById('timer-label'),
+        timerStatus: document.getElementById('timer-status'),
+        timerToggleBtn: document.getElementById('timer-toggle-btn'),
+        timerToggleText: document.getElementById('timer-toggle-text'),
+        timerResetBtn: document.getElementById('timer-reset-btn'),
+        historySection: document.getElementById('history-section'),
+        historyList: document.getElementById('history-list'),
+        clearHistoryBtn: document.getElementById('clear-history-btn'),
+        toast: document.getElementById('toast')
+      };
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.add('hidden');
+        }, 2400);
+      }
+
+      function createSvgIcon(pathD, size) {
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('width', String(size || 16));
+        svg.setAttribute('height', String(size || 16));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', pathD);
+        svg.appendChild(path);
+        return svg;
+      }
+
+      function setDateLabel() {
+        try {
+          els.todayLabel.textContent = new Intl.DateTimeFormat('ar-EG', {
+            weekday: 'long', day: 'numeric', month: 'long'
+          }).format(new Date());
+        } catch (e) {}
+      }
+
+      function sanitizeHours(val) {
+        const num = Number(val);
+        if (!Number.isFinite(num) || num <= 0) return 2;
+        return Math.min(12, Math.max(0.5, Math.round(num * 2) / 2));
+      }
+
+      function pickEasySubject(hardName, selectedEasy) {
+        if (selectedEasy && selectedEasy !== 'تلقائي' && selectedEasy !== hardName) {
+          return selectedEasy;
+        }
+        const order = ['الإنجليزي', 'العربي', 'الدراسات', 'الفرنساوي', 'العلوم', 'الرياضيات'];
+        return order.find(function (s) { return s !== hardName; }) || 'مادة سهلة';
+      }
+
+      function updateHoursSummary() {
+        const h = sanitizeHours(els.hoursInput.value);
+        els.hoursSummary.textContent = Math.round(h * 60) + ' دقيقة مذاكرة + 10 راحة';
+        els.hourPresets.querySelectorAll('button').forEach(function (btn) {
+          btn.classList.toggle('active', Number(btn.dataset.hours) === h);
+        });
+      }
+
+      function renderSubjectGrid() {
+        els.subjectGrid.innerHTML = '';
+        const selected = els.subjectSelect.value;
+        SUBJECTS.forEach(function (subj) {
+          const isSelected = subj.name === selected;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'subject-chip' + (isSelected ? ' active' : '');
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(isSelected));
+
+          const iconWrap = document.createElement('span');
+          iconWrap.className = 'chip-icon';
+          iconWrap.appendChild(createSvgIcon(subj.icon, 16));
+
+          const textWrap = document.createElement('span');
+          const title = document.createElement('span');
+          title.className = 'chip-title';
+          title.textContent = subj.name;
+          const sub = document.createElement('span');
+          sub.className = 'chip-sub';
+          sub.textContent = subj.short;
+          textWrap.appendChild(title);
+          textWrap.appendChild(sub);
+
+          btn.appendChild(iconWrap);
+          btn.appendChild(textWrap);
+          btn.addEventListener('click', function () {
+            els.subjectSelect.value = subj.name;
+            renderSubjectGrid();
+          });
+          els.subjectGrid.appendChild(btn);
+        });
+      }
+
+      function renderHourPresets() {
+        els.hourPresets.innerHTML = '';
+        HOUR_PRESETS.forEach(function (hr) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hour-pill';
+          btn.dataset.hours = String(hr);
+          btn.textContent = hr === 1 ? 'ساعة' : hr === 2 ? 'ساعتين' : hr + ' س';
+          btn.addEventListener('click', function () {
+            els.hoursInput.value = String(hr);
+            updateHoursSummary();
+          });
+          els.hourPresets.appendChild(btn);
+        });
+        updateHoursSummary();
+      }
+
+      function formatClock(sec) {
+        const safe = Math.max(0, Math.floor(sec));
+        return String(Math.floor(safe / 60)).padStart(2, '0') + ':' + String(safe % 60).padStart(2, '0');
+      }
+
+      function playChime() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.16);
+          osc.frequency.setValueAtTime(783.99, ctx.currentTime + 0.32);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.65);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.65);
+        } catch (e) {}
+      }
+
+      function stopTimer() {
+        if (timerState.intervalId) {
+          clearInterval(timerState.intervalId);
+          timerState.intervalId = null;
+        }
+        timerState.running = false;
+      }
+
+      function updateTimerUI() {
+        els.timerDisplay.textContent = formatClock(timerState.remainingSeconds);
+        const ratio = timerState.totalSeconds > 0 ? timerState.remainingSeconds / timerState.totalSeconds : 1;
+        els.timerRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+        els.timerLabel.textContent = timerState.label || 'اختار خطوة علشان تبدأ';
+        if (timerState.running) {
+          els.timerStatus.textContent = 'المؤقت شغّال — ركّز يا بطل';
+          els.timerToggleText.textContent = 'إيقاف مؤقت';
+        } else if (timerState.remainingSeconds === 0 && timerState.totalSeconds > 0) {
+          els.timerStatus.textContent = 'الوقت خلص! عاش عليك';
+          els.timerToggleText.textContent = 'ابدأ تاني';
+        } else if (timerState.remainingSeconds < timerState.totalSeconds) {
+          els.timerStatus.textContent = 'متوقف مؤقتاً';
+          els.timerToggleText.textContent = 'كمّل';
+        } else {
+          els.timerStatus.textContent = 'جاهز للبدء';
+          els.timerToggleText.textContent = 'ابدأ';
+        }
+      }
+
+      function loadTimer(minutes, label, stepIndex, autoStart) {
+        stopTimer();
+        timerState.stepIndex = stepIndex;
+        timerState.label = label;
+        timerState.totalSeconds = Math.max(60, Math.round(minutes * 60));
+        timerState.remainingSeconds = timerState.totalSeconds;
+        updateTimerUI();
+        if (autoStart) toggleTimer();
+      }
+
+      function toggleTimer() {
+        if (timerState.totalSeconds <= 0) return;
+        if (timerState.running) {
+          stopTimer();
+          updateTimerUI();
+          return;
+        }
+        if (timerState.remainingSeconds <= 0) {
+          timerState.remainingSeconds = timerState.totalSeconds;
+        }
+        timerState.running = true;
+        updateTimerUI();
+        timerState.intervalId = setInterval(function () {
+          timerState.remainingSeconds = Math.max(0, timerState.remainingSeconds - 1);
+          updateTimerUI();
+          if (timerState.remainingSeconds <= 0) {
+            stopTimer();
+            playChime();
+            showToast('خلص وقت: ' + timerState.label);
+            if (!checkedSteps[timerState.stepIndex]) {
+              checkedSteps[timerState.stepIndex] = true;
+              renderSteps();
+              updateProgress();
+            }
+          }
+        }, 1000);
+      }
+
+      function updateProgress() {
+        const done = checkedSteps.filter(Boolean).length;
+        els.progressLabel.textContent = done + ' من ' + checkedSteps.length + ' خطوات';
+        els.progressBar.style.width = Math.round((done / checkedSteps.length) * 100) + '%';
+        if (done === checkedSteps.length) {
+          els.doneTitle.textContent = 'عاش يا ' + currentPlan.name + '! خلّصت جدول النهاردة';
+          els.doneBanner.classList.remove('hidden');
+        } else {
+          els.doneBanner.classList.add('hidden');
+        }
+      }
+
+      function renderSteps() {
+        if (!currentPlan) return;
+        const steps = [
+          { num: '1', title: 'ذاكر ' + currentPlan.subject + ' لمدة ' + currentPlan.hard + ' دقيقة', detail: 'لأنها المادة الأصعب عليك — ركّز فيها وانت بكامل طاقتك.', minutes: currentPlan.hard, timerTitle: 'مذاكرة ' + currentPlan.subject, color: 'var(--primary)' },
+          { num: '2', title: 'خد راحة 10 دقايق', detail: 'اشرب مية، اتحرك شوية، وابعد عن الموبايل علشان دماغك تفضى.', minutes: 10, timerTitle: 'وقت الراحة', color: 'var(--warning)' },
+          { num: '3', title: 'راجع ' + currentPlan.easySubject + ' لمدة ' + currentPlan.easy + ' دقيقة', detail: 'مراجعة سريعة لمادة أسهل علشان تثبّت معلوماتك بدون ضغط.', minutes: currentPlan.easy, timerTitle: 'مراجعة ' + currentPlan.easySubject, color: 'var(--teal)' },
+          { num: '4', title: 'حل 5 أسئلة على ' + currentPlan.subject + ' قبل ما تنام', detail: 'علّم على كل سؤال تحلّه تحت علشان تتأكد إن المعلومة ثبتت.', minutes: null, timerTitle: null, color: 'var(--success)', isQuestions: true }
+        ];
+
+        els.stepsList.innerHTML = '';
+        steps.forEach(function (step, idx) {
+          const isDone = checkedSteps[idx];
+          const el = document.createElement('div');
+          el.className = 'step' + (isDone ? ' done' : '');
+
+          const cb = document.createElement('button');
+          cb.type = 'button';
+          cb.className = 'checkbox' + (isDone ? ' checked' : '');
+          cb.setAttribute('role', 'checkbox');
+          cb.setAttribute('aria-checked', String(isDone));
+          cb.setAttribute('aria-label', step.title);
+          if (isDone) cb.appendChild(createSvgIcon('M20 6 9 17l-5-5', 14));
+          cb.addEventListener('click', function () {
+            checkedSteps[idx] = !checkedSteps[idx];
+            if (step.isQuestions && checkedSteps[idx]) solvedQuestions = [true, true, true, true, true];
+            else if (step.isQuestions && !checkedSteps[idx] && solvedQuestions.every(Boolean)) solvedQuestions = [false, false, false, false, false];
+            renderSteps();
+            updateProgress();
+          });
+
+          const body = document.createElement('div');
+          body.className = 'step-body';
+
+          const row = document.createElement('div');
+          row.className = 'step-title-row';
+          const num = document.createElement('span');
+          num.className = 'step-num';
+          num.style.background = step.color;
+          num.textContent = step.num;
+          const title = document.createElement('p');
+          title.className = 'step-title';
+          title.textContent = step.title;
+          row.appendChild(num);
+          row.appendChild(title);
+
+          const detail = document.createElement('p');
+          detail.className = 'step-detail';
+          detail.textContent = step.detail;
+
+          body.appendChild(row);
+          body.appendChild(detail);
+
+          if (step.isQuestions) {
+            const qRow = document.createElement('div');
+            qRow.className = 'q-row';
+            solvedQuestions.forEach(function (done, qIdx) {
+              const qb = document.createElement('button');
+              qb.type = 'button';
+              qb.className = 'q-btn' + (done ? ' done' : '');
+              qb.textContent = 'سؤال ' + (qIdx + 1) + (done ? ' ✓' : '');
+              qb.addEventListener('click', function () {
+                solvedQuestions[qIdx] = !solvedQuestions[qIdx];
+                checkedSteps[idx] = solvedQuestions.every(Boolean);
+                renderSteps();
+                updateProgress();
+              });
+              qRow.appendChild(qb);
+            });
+            body.appendChild(qRow);
+          }
+
+          el.appendChild(cb);
+          el.appendChild(body);
+
+          if (step.minutes) {
+            const tb = document.createElement('button');
+            tb.type = 'button';
+            tb.className = 'timer-chip no-print';
+            tb.appendChild(createSvgIcon('M12 6v6l4 2M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z', 13));
+            const tspan = document.createElement('span');
+            tspan.textContent = step.minutes + ' د';
+            tb.appendChild(tspan);
+            tb.addEventListener('click', function () {
+              loadTimer(step.minutes, step.timerTitle, idx, true);
+              document.getElementById('timer-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+            el.appendChild(tb);
+          }
+
+          els.stepsList.appendChild(el);
+        });
+      }
+
+      function renderPlan(plan, skipSave) {
+        currentPlan = plan;
+        checkedSteps = [false, false, false, false];
+        solvedQuestions = [false, false, false, false, false];
+
+        const totalStudy = plan.hard + plan.easy;
+        const totalWithBreak = totalStudy + 10;
+
+        els.planGreeting.textContent = 'جدولك يا ' + plan.name;
+        els.planSubtitle.textContent = 'متركّز على ' + plan.subject + ' (' + plan.hours + (plan.hours === 1 ? ' ساعة' : ' ساعات') + ' مذاكرة)';
+        els.totalTimeBadge.textContent = totalStudy + ' دقيقة مذاكرة + 10 راحة = ' + totalWithBreak + ' دقيقة';
+
+        els.barHard.style.width = ((plan.hard / totalWithBreak) * 100).toFixed(1) + '%';
+        els.barBreak.style.width = ((10 / totalWithBreak) * 100).toFixed(1) + '%';
+        els.barEasy.style.width = ((plan.easy / totalWithBreak) * 100).toFixed(1) + '%';
+
+        els.legendHard.textContent = plan.subject + ' (' + plan.hard + ' د)';
+        els.legendEasy.textContent = plan.easySubject + ' (' + plan.easy + ' د)';
+        els.subjectTip.textContent = SUBJECT_TIPS[plan.subject] || 'قسّم الدرس لفقرات قصيرة واختبر نفسك بعد كل فقرة.';
+
+        renderSteps();
+        updateProgress();
+        loadTimer(plan.hard, 'مذاكرة ' + plan.subject, 0, false);
+
+        els.resultSection.classList.remove('hidden');
+        els.resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        if (!skipSave) saveToHistory(plan);
+      }
+
+      function makePlan() {
+        const name = els.nameInput.value.trim() || 'يا بطل';
+        const subject = els.subjectSelect.value || 'الرياضيات';
+        const easySubject = pickEasySubject(subject, els.easySelect.value);
+        const hours = sanitizeHours(els.hoursInput.value);
+        els.hoursInput.value = String(hours);
+        updateHoursSummary();
+
+        const totalMinutes = Math.round(hours * 60);
+        const hard = Math.round(totalMinutes * 0.6);
+        const easy = totalMinutes - hard;
+
+        renderPlan({ name: name, subject: subject, easySubject: easySubject, hours: hours, hard: hard, easy: easy, createdAt: Date.now() }, false);
+      }
+
+      function getHistory() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveToHistory(plan) {
+        try {
+          const list = getHistory().filter(function (i) {
+            return !(i.name === plan.name && i.subject === plan.subject && i.hours === plan.hours && i.easySubject === plan.easySubject);
+          });
+          list.unshift(plan);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 5)));
+          renderHistory();
+        } catch (e) {}
+      }
+
+      function renderHistory() {
+        const list = getHistory();
+        if (!list.length) {
+          els.historySection.classList.add('hidden');
+          return;
+        }
+        els.historySection.classList.remove('hidden');
+        els.historyList.innerHTML = '';
+        list.forEach(function (item) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'history-item';
+          const info = document.createElement('div');
+          const t = document.createElement('p');
+          t.className = 'history-title';
+          t.textContent = item.name + ' — ' + item.subject + ' (' + item.hours + ' س)';
+          const s = document.createElement('p');
+          s.className = 'history-sub';
+          s.textContent = item.hard + ' د صعب • 10 د راحة • ' + item.easy + ' د ' + item.easySubject;
+          info.appendChild(t);
+          info.appendChild(s);
+          const open = document.createElement('span');
+          open.className = 'history-open';
+          open.textContent = 'فتح';
+          btn.appendChild(info);
+          btn.appendChild(open);
+          btn.addEventListener('click', function () {
+            els.nameInput.value = item.name === 'يا بطل' ? '' : item.name;
+            els.subjectSelect.value = item.subject;
+            renderSubjectGrid();
+            els.hoursInput.value = String(item.hours);
+            updateHoursSummary();
+            renderPlan(item, true);
+          });
+          els.historyList.appendChild(btn);
+        });
+      }
+
+      function copyPlan() {
+        if (!currentPlan) return;
+        const text = [
+          'جدولك يا ' + currentPlan.name + ' 📚',
+          '1️⃣ ذاكر ' + currentPlan.subject + ' لمدة ' + currentPlan.hard + ' دقيقة لأنها الأصعب عليك',
+          '2️⃣ خد راحة 10 دقايق',
+          '3️⃣ راجع ' + currentPlan.easySubject + ' لمدة ' + currentPlan.easy + ' دقيقة',
+          '4️⃣ حل 5 أسئلة على ' + currentPlan.subject + ' قبل ما تنام',
+          '💡 نصيحة الذكاء الاصطناعي: ابدأ بالصعب وانت مركز',
+          '✨ ' + (SUBJECT_TIPS[currentPlan.subject] || '')
+        ].join('\n');
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast('اتنسخ الجدول!'); }).catch(function () { showToast('مش قادر أنسخ حالياً'); });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('اتنسخ الجدول!'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      els.hoursInput.addEventListener('input', updateHoursSummary);
+      els.makePlanBtn.addEventListener('click', makePlan);
+      els.nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') makePlan(); });
+      els.hoursInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') makePlan(); });
+      els.copyPlanBtn.addEventListener('click', copyPlan);
+      els.printPlanBtn.addEventListener('click', function () { window.print(); });
+      els.timerToggleBtn.addEventListener('click', toggleTimer);
+      els.timerResetBtn.addEventListener('click', function () {
+        stopTimer();
+        timerState.remainingSeconds = timerState.totalSeconds;
+        updateTimerUI();
+      });
+      els.clearHistoryBtn.addEventListener('click', function () {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        renderHistory();
+        showToast('تم مسح السجل');
+      });
+
+      setDateLabel();
+      renderSubjectGrid();
+      renderHourPresets();
+      renderHistory();
+      els.timerRing.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+      els.timerRing.style.strokeDashoffset = '0';
+    })();
+  </script>
+</body>
+</html>
